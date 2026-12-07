@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tusKANNy/tuskanny/main/imgs/tuskanny_logo_dark.png" />
-    <img width="480px" alt="tusKANNy" src="https://raw.githubusercontent.com/tusKANNy/tuskanny/main/imgs/tuskanny_logo.png" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tusKANNy/tuskanny/main/imgs/tuskanny_logo_dark.svg" />
+    <img width="480px" alt="tusKANNy" src="https://raw.githubusercontent.com/tusKANNy/tuskanny/main/imgs/tuskanny_logo.svg" />
   </picture>
 </p>
 
