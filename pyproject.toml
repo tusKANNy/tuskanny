@@ -1,0 +1,24 @@
+[build-system]
+requires = ["maturin>=1.4,<2"]
+build-backend = "maturin"
+
+[project]
+name = "tuskanny"
+version = "0.1.0"
+description = "State-of-the-art dense, sparse and multi-vector retrieval in one place: kANNolo, Seismic and TACHIOM"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+license = { text = "MIT" }
+
+[project.urls]
+Repository = "https://github.com/tusKANNy/tuskanny"
+kANNolo = "https://github.com/TusKANNy/kannolo"
+Seismic = "https://github.com/tusKANNy/seismic"
+TACHIOM = "https://github.com/TusKANNy/tachiom"
+
+[tool.maturin]
+module-name = "tuskanny._tuskanny"
+python-source = "python"
+# A `pip install` from the source distribution then builds for the local CPU, as a local build does.
+include = [{ path = ".cargo/config.toml", format = "sdist" }]

@@ -1,0 +1,36 @@
+[package]
+name = "tuskanny"
+version = "0.1.0"
+edition = "2024"
+description = "State-of-the-art dense, sparse and multi-vector retrieval in one place: kANNolo, Seismic and TACHIOM"
+license = "MIT"
+repository = "https://github.com/tusKANNy/tuskanny"
+
+[lib]
+name = "_tuskanny"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.29.0", features = ["extension-module"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1"
+half = "2"
+# One vectorium for every library, so they share its types and its `Index` trait.
+vectorium = { git = "https://github.com/TusKANNy/vectorium.git", tag = "v0.12.0", features = ["multivec"] }
+# The libraries, at their release tags. kANNolo's URL and tag are the ones TACHIOM depends on, so
+# Cargo builds a single kANNolo. scripts/sync_python.sh copies the Python layers from these tags.
+kannolo = { git = "https://github.com/TusKANNy/kannolo.git", tag = "v0.19.0", features = ["python", "dense", "sparse", "multivec", "ivf"] }
+seismic = { git = "https://github.com/tusKANNy/seismic.git", tag = "v0.7.0", features = ["python"] }
+tachiom = { git = "https://github.com/TusKANNy/tachiom.git", tag = "v0.8.0", features = ["python"] }
+
+# The same profiles as kANNolo: the release wheels use one codegen unit, and `dev-python` compiles
+# faster.
+[profile.release]
+opt-level = 3
+debug = false
+lto = false
+codegen-units = 1
+
+[profile.dev-python]
+inherits = "release"
+codegen-units = 16

@@ -1,0 +1,123 @@
+name: Publish to PyPI
+
+# Builds the wheels and the source distribution of a release, and publishes them to PyPI with
+# trusted publishing: the PyPI project `tuskanny` must list this repository and workflow as a
+# trusted publisher (environment `pypi`). No token is stored in the repository.
+on:
+  push:
+    tags:
+      - 'v*'
+
+env:
+  PYTHON_VERSIONS: 3.10 3.11 3.12 3.13 3.14
+
+jobs:
+  build-linux-x86_64:
+    name: Wheels, Linux x86_64
+    runs-on: ubuntu-latest
+    env:
+      # One build for every x86_64 CPU with AVX2 (Intel Haswell and AMD Zen, 2013 and later), as for
+      # kANNolo's wheels; F16C converts the f16 vectors in the distance kernels. RUSTFLAGS replaces
+      # the `target-cpu=native` of .cargo/config.toml. There is no AVX-512 build: on the distance
+      # kernels it is at most 7% faster (Appendix C.1 of the Vectorium and kANNolo paper).
+      RUSTFLAGS: "-C target-feature=+avx2,+fma,+f16c"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          maturin-version: latest
+          command: build
+          # manylinux_2_28 (glibc 2.28: RHEL 8, Ubuntu 20.04, Debian 10 and later) ships CPython 3.10-3.14.
+          manylinux: 2_28
+          args: --release -o dist -i ${{ env.PYTHON_VERSIONS }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-linux-x86_64
+          path: dist/
+
+  build-linux-aarch64:
+    name: Wheels, Linux ARM64
+    # A native ARM64 runner. NEON is part of the ARM64 baseline. The explicit flags replace the
+    # `target-cpu=native` of .cargo/config.toml, which would tie the wheels to the runner's CPU.
+    runs-on: ubuntu-24.04-arm
+    env:
+      RUSTFLAGS: "-C target-cpu=generic"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          maturin-version: latest
+          command: build
+          target: aarch64
+          # manylinux_2_28 (glibc 2.28: RHEL 8, Ubuntu 20.04, Debian 10 and later) ships CPython 3.10-3.14.
+          manylinux: 2_28
+          args: --release -o dist -i ${{ env.PYTHON_VERSIONS }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-linux-aarch64
+          path: dist/
+
+  build-macos:
+    name: Wheels, macOS ${{ matrix.target }}
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        include:
+          # Intel Macs: AVX2, FMA and F16C (Haswell, 2013 and later), as on Linux.
+          - target: x86_64-apple-darwin
+            rustflags: "-C target-feature=+avx2,+fma,+f16c"
+          # Apple silicon: NEON is part of the baseline. apple-m1 is the target's default CPU, set
+          # explicitly to replace the `target-cpu=native` of .cargo/config.toml.
+          - target: aarch64-apple-darwin
+            rustflags: "-C target-cpu=apple-m1"
+    env:
+      RUSTFLAGS: ${{ matrix.rustflags }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.10
+            3.11
+            3.12
+            3.13
+            3.14
+      - uses: PyO3/maturin-action@v1
+        with:
+          maturin-version: latest
+          command: build
+          target: ${{ matrix.target }}
+          args: --release -o dist -i ${{ env.PYTHON_VERSIONS }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-macos-${{ matrix.target }}
+          path: dist/
+
+  build-sdist:
+    name: Source distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          maturin-version: latest
+          command: sdist
+          args: -o dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist/
+
+  publish:
+    name: Publish to PyPI
+    needs: [build-linux-x86_64, build-linux-aarch64, build-macos, build-sdist]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1

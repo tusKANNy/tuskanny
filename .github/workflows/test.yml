@@ -1,0 +1,68 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-layers:
+    name: Python layers match the pinned libraries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Copies each library's Python layer at the version Cargo.toml pins. The committed copies
+      # must be identical.
+      - name: Sync the Python layers
+        run: scripts/sync_python.sh
+
+      - name: Check that the committed copies are up to date
+        run: |
+          if [ -n "$(git status --porcelain -- python/)" ]; then
+            git status --short -- python/
+            git diff -- python/
+            echo "::error::The Python layers in python/tuskanny differ from the pinned libraries: run scripts/sync_python.sh and commit the result."
+            exit 1
+          fi
+
+  python:
+    name: Python tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest and newest supported Python versions on Linux x86_64, plus Linux ARM64 and
+          # Apple silicon.
+          - { os: ubuntu-latest, python-version: "3.10" }
+          - { os: ubuntu-latest, python-version: "3.14" }
+          - { os: ubuntu-24.04-arm, python-version: "3.14" }
+          - { os: macos-latest, python-version: "3.14" }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # The toolchain comes from rust-toolchain.toml: rustup installs the pinned nightly on first
+      # use.
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@nightly
+
+      # The `dev-python` profile compiles much faster than `release` and runs the same code, so it
+      # is enough for the tests. The published wheels use `release`.
+      - name: Build and install tuskanny
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install maturin numpy scipy pytest
+          maturin develop --profile dev-python
+
+      - name: Python tests
+        run: |
+          source .venv/bin/activate
+          pytest -v -W ignore::UserWarning tests
