@@ -16,13 +16,13 @@
 **State-of-the-art dense, sparse and multi-vector retrieval in one place, from the tusKANNy team.**
 
 Combine our indexes to build the best retrieval pipeline for your data, compare indexes and vector
-representations, and explore their trade-offs. tuskanny brings together three Rust 🦀 libraries,
+representations, and explore their trade-offs. `tuskanny` brings together three Rust 🦀 libraries,
 each with its own Python module and the same conventions:
 
 | Module | Library | For |
 |---|---|---|
 | `tuskanny.kannolo` | [kANNolo](https://github.com/TusKANNy/kannolo) | dense, sparse and multi-vector data: HNSW, IVF and exact indexes, over `f32`, `f16`, Product Quantization, RaBitQ and compressed sparse vectors, with rescoring stages |
-| `tuskanny.seismic` | [Seismic](https://github.com/tusKANNy/seismic) | learned sparse embeddings (e.g. SPLADE), with SeismicWave's κ-NN graph |
+| `tuskanny.seismic` | [Seismic](https://github.com/tusKANNy/seismic) | state-of-the-art inverted indexes for learned sparse embeddings (e.g. SPLADE) |
 | `tuskanny.tachiom` | [TACHIOM](https://github.com/TusKANNy/tachiom) | multi-vector, late-interaction embeddings (e.g. ColBERT), scored with MaxSim |
 
 ```bash
@@ -172,20 +172,24 @@ the READMEs of [kANNolo](https://github.com/TusKANNy/kannolo#bibliography),
 
 kANNolo and Vectorium:
 
-1. Leonardo Delfino, Domenico Erriquez, Silvio Martinico, Franco Maria Nardini, Cosimo Rulli and Rossano Venturini. "*kANNolo: Sweet and Smooth Approximate k-Nearest Neighbors Search*." Proc. ECIR. 2025.
-2. Silvio Martinico, Franco Maria Nardini, Cosimo Rulli and Rossano Venturini. "*Modular and Efficient Approximate Nearest Neighbors Search with Vectorium and kANNolo*." 2026. [ArXiv](https://arxiv.org/abs/2611.03927). Submitted to *Elsevier Information Systems*.
+1. Leonardo Delfino, Domenico Erriquez, Silvio Martinico, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*kANNolo: Sweet and Smooth Approximate k-Nearest Neighbors Search*." ECIR. 2025. [ArXiv](https://arxiv.org/abs/2501.06121).
+2. Silvio Martinico, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Multivector Reranking in the Era of Strong First-Stage Retrievers*." ECIR. 2026. [ArXiv](https://arxiv.org/abs/2601.05200).
+3. Silvio Martinico, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Two Indexes, One Foundation: kANNolo and Seismic for Efficient Learned Sparse Retrieval at SISAP 2026*." SISAP. 2026. [PDF](https://tuskanny.com/papers/kANNolo-Seismic-SISAP2026.pdf).
+4. Francesco Benocci, Leonard Dahlmann, Francesco Gargiulo, Tobias Heuer, Silvio Martinico, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Lossless Compression of Proximity Graph Indexes for Efficient Approximate Nearest Neighbors Search*." ACM CIKM. 2026. [ArXiv](https://arxiv.org/abs/2610.37176).
+5. Silvio Martinico, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Modular and Efficient Approximate Nearest Neighbors Search with Vectorium and kANNolo*." Submitted to Elsevier Information Systems. 2026. [ArXiv](https://arxiv.org/abs/2611.03927).
 
-Seismic and SeismicWave:
+Seismic:
 
-3. Sebastian Bruch, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Efficient Inverted Indexes for Approximate Retrieval over Learned Sparse Representations*." Proc. ACM SIGIR. 2024.
-4. Sebastian Bruch, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Pairing Clustered Inverted Indexes with κ-NN Graphs for Fast Approximate Retrieval over Learned Sparse Representations*." Proc. ACM CIKM. 2024.
-5. Sebastian Bruch, Franco Maria Nardini, Cosimo Rulli, Rossano Venturini, and Leonardo Venuta. "*Investigating the Scalability of Approximate Sparse Retrieval Algorithms to Massive Datasets*." Proc. ECIR. 2025.
-6. Sebastian Bruch, Martino Fontana, Franco Maria Nardini, Cosimo Rulli, Rossano Venturini. "*Forward Index Compression for Learned Sparse Retrieval*", ECIR 2026.
-7. Sebastian Bruch, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Efficient Sketching and Nearest Neighbor Search Algorithms for Sparse Vector Sets*", IEEE TPAMI. 2026. (To Appear).
+6. Sebastian Bruch, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Efficient Inverted Indexes for Approximate Retrieval over Learned Sparse Representations*." ACM SIGIR. 2024. [ArXiv](https://arxiv.org/abs/2404.18812).
+7. Sebastian Bruch, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Pairing Clustered Inverted Indexes with κ-NN Graphs for Fast Approximate Retrieval over Learned Sparse Representations*." ACM CIKM. 2024. [ArXiv](https://arxiv.org/abs/2408.04443).
+8. Sebastian Bruch, Franco Maria Nardini, Cosimo Rulli, Rossano Venturini, and Leonardo Venuta. "*Investigating the Scalability of Approximate Sparse Retrieval Algorithms to Massive Datasets*." ECIR. 2025. [ArXiv](https://arxiv.org/abs/2501.11628).
+9. Sebastian Bruch, Martino Fontana, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Forward Index Compression for Learned Sparse Retrieval*." ECIR. 2026. [ArXiv](https://arxiv.org/abs/2602.05445).
+10. Sebastian Bruch, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Efficient Sketching and Nearest Neighbor Search Algorithms for Sparse Vector Sets*." IEEE TPAMI. 2026. (To Appear). [ArXiv](https://arxiv.org/abs/2509.24815).
+11. Franco Maria Nardini, Luca Rizzo, Cosimo Rulli, and Rossano Venturini. "*Compact and Efficient Indexes for Learned Sparse Retrieval*." IEEE ICDE. 2027. (To Appear). [ArXiv](https://arxiv.org/abs/2610.12300).
 
 TACHIOM:
 
-8. Silvio Martinico, Franco Maria Nardini, Cosimo Rulli, Rossano Venturini. "*Efficient Multivector Retrieval with Token-Aware Clustering and Hierarchical Indexing*". ACM SIGIR 2026.
+12. Silvio Martinico, Franco Maria Nardini, Cosimo Rulli, and Rossano Venturini. "*Efficient Multivector Retrieval with Token-Aware Clustering and Hierarchical Indexing*." ACM SIGIR. 2026. [ArXiv](https://arxiv.org/abs/2604.28142).
 
 ## Citation License
 
