@@ -11,7 +11,7 @@
     <a href="LICENSE"><img src="https://badgen.net/static/license/MIT/blue" /></a>
 </p>
 
-**State-of-the-art dense, sparse and multi-vector retrieval in one place, from the tusKANNy team.**
+**State-of-the-art dense, sparse, and multi-vector retrieval in one place, from the tusKANNy team.**
 
 Combine our indexes to build the best retrieval pipeline for your data, compare indexes and vector
 representations, and explore their trade-offs. `tuskanny` brings together three Rust 🦀 libraries,
@@ -27,7 +27,7 @@ each with its own Python module and the same conventions:
 pip install tuskanny
 ```
 
-## Quick start
+## Quick Start
 
 ```python
 from tuskanny import kannolo, seismic, tachiom
