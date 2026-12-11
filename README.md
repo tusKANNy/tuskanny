@@ -7,6 +7,8 @@
 
 <p align="center">
     <a href="https://pypi.org/project/tuskanny/"><img src="https://badgen.net/pypi/v/tuskanny" /></a>
+    <a href="https://pepy.tech/projects/tuskanny"><img src="https://static.pepy.tech/badge/tuskanny" /></a>
+    <a href="https://pepy.tech/projects/tuskanny"><img src="https://static.pepy.tech/badge/tuskanny/month" /></a>
     <a href="https://github.com/tusKANNy/tuskanny/stargazers"><img src="https://badgen.net/github/stars/tusKANNy/tuskanny" /></a>
     <a href="LICENSE"><img src="https://badgen.net/static/license/MIT/blue" /></a>
 </p>
